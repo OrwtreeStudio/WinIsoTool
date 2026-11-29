@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>下载 — WinIsoTool</title>
+  <meta name="description" content="下载 WinIsoTool 最新版本或旧版本。下载地址由 download.json 动态读取。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 24h28M18 40h28M24 18v28M40 18v28' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("winisotool-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 9v5M12 17h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header" id="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16M8 4v16M16 4v16" />
+        </svg>
+      </span>
+      <span>WinIsoTool<small>ISO STUDIO</small></span>
+    </a>
+
+    <div class="nav-links" id="nav-links">
+      <a href="index.html#features">功能</a>
+      <a href="index.html#dual">双系统</a>
+      <a href="examples.html">示例库</a>
+      <a href="index.html#cli">命令行</a>
+      <a href="index.html#gui">图形界面</a>
+      <a href="guide.html">使用文档</a>
+    </div>
+
+    <div class="nav-actions">
+      <a class="icon-btn" href="download.html" aria-label="下载" title="下载" aria-current="page" style="color:var(--cyan);border-color:rgba(34,211,238,.35)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-download"/></svg>
+      </a>
+      <button class="icon-btn" id="theme-toggle" aria-label="切换主题">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#i-sun"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-moon"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#i-menu"/></svg>
+      </button>
+      <a class="btn btn-ghost btn-sm" href="guide.html">
+        使用文档
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="docs-hero">
+    <div class="container">
+      <span class="eyebrow"><span class="dot"></span>Download · 最新版本与历史版本</span>
+      <h1>下载 WinIsoTool</h1>
+      <p>所有下载地址从同目录的 <code style="font-family:var(--mono);color:var(--cyan)">download.json</code> 读取。
+        部署到网站后，只需修改这个文件即可更新下载链接，无需改动页面。</p>
+    </div>
+  </section>
+
+  <section class="dl-section">
+    <div class="container">
+      <div class="dl-status" id="dl-status" role="status" aria-live="polite">
+        <span class="dot"></span>
+        <span id="dl-status-text">正在读取 download.json …</span>
+      </div>
+
+      <div class="dl-grid">
+        <!-- 最新版本 -->
+        <article class="dl-card latest reveal">
+          <div class="dl-card-head">
+            <span class="dl-badge">● LATEST</span>
+            <span class="dl-badge archive">推荐</span>
+          </div>
+          <h2>最新版本</h2>
+          <p>包含最新功能与修复，建议优先使用。</p>
+
+          <div class="dl-file empty" id="latest-file">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-package"/></svg>
+            <span>正在读取…</span>
+          </div>
+          <div class="dl-meta" id="latest-meta">等待 download.json 返回数据</div>
+
+          <div class="dl-actions">
+            <a class="btn btn-primary disabled" id="latest-link" aria-disabled="true">
+              下载最新版
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-download"/></svg>
+            </a>
+            <button class="btn btn-ghost" id="latest-copy" disabled>
+              复制链接
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-copy"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- 旧版本 -->
+        <article class="dl-card reveal delay-1">
+          <div class="dl-card-head">
+            <span class="dl-badge archive">ARCHIVE</span>
+          </div>
+          <h2>旧版本</h2>
+          <p>用于兼容旧环境，或在遇到问题时回退。</p>
+
+          <div class="dl-file empty" id="old-file">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-package"/></svg>
+            <span>正在读取…</span>
+          </div>
+          <div class="dl-meta" id="old-meta">等待 download.json 返回数据</div>
+
+          <div class="dl-actions">
+            <a class="btn btn-ghost disabled" id="old-link" aria-disabled="true">
+              下载旧版本
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-download"/></svg>
+            </a>
+            <button class="btn btn-ghost" id="old-copy" disabled>
+              复制链接
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-copy"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="dl-note-grid">
+        <div class="dl-note">
+          <b>需要 oscdimg</b>
+          重新打包 ISO 需要 Windows ADK 的“部署工具”，或把 <code>oscdimg.exe</code> 放到程序目录。
+        </div>
+        <div class="dl-note">
+          <b>支持 Windows 10 / 11</b>
+          可读取 <code>install.wim</code> 与 <code>install.esd</code> 镜像，并列出全部可用映像。
+        </div>
+        <div class="dl-note">
+          <b>双系统提示</b>
+          合并两个 Windows 镜像需要管理员权限，且源镜像必须是 <code>install.wim</code>。
+        </div>
+      </div>
+
+      <div class="callout info" id="dl-hint" style="margin-top:30px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-info"/></svg>
+        <div>如果按钮一直是灰色，说明对应的下载地址为空或 <code>download.json</code> 读取失败。
+          直接用浏览器双击打开页面时，部分浏览器会拦截本地 JSON 请求，可用本地服务器预览。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载后如何使用 -->
+  <section class="section" style="padding-top:64px">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Get Started</span>
+        <h2>下载后如何使用</h2>
+        <p>三步就能开始制作自己的安装镜像。</p>
+      </div>
+
+      <div class="steps three">
+        <div class="step reveal">
+          <h3>下载并解压</h3>
+          <p>下载最新版本，解压到任意目录。程序为本地运行，不需要联网。</p>
+        </div>
+        <div class="step reveal delay-1">
+          <h3>准备 oscdimg</h3>
+          <p>安装 Windows ADK 的“部署工具”，或把 oscdimg.exe 放到程序目录 / tools 子目录。</p>
+        </div>
+        <div class="step reveal delay-2">
+          <h3>读取 ISO 开始定制</h3>
+          <p>打开图形界面或命令行，选择 ISO 并设置选项，生成属于你的安装镜像。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 维护说明 -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="dl-help reveal">
+        <h3>维护说明（站点管理员）</h3>
+        <p>下载页会请求同目录下的 <code>download.json</code>，字段结构如下：</p>
+
+        <div class="code-block" style="margin-bottom:14px">
+          <button class="copy-btn" data-copy='{
+  "lasted": "https://example.com/download/WinIsoTool-latest.zip",
+  "old": "https://example.com/download/WinIsoTool-1.0.zip"
+}'>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-copy"/></svg>
+            复制
+          </button>
+          <pre>{
+  <span class="f">"lasted"</span>: <span class="s">"https://example.com/download/WinIsoTool-latest.zip"</span>,
+  <span class="f">"old"</span>:    <span class="s">"https://example.com/download/WinIsoTool-1.0.zip"</span>
+}</pre>
+        </div>
+
+        <p><code>lasted</code> 为最新版本下载地址，<code>old</code> 为旧版本下载地址；留空则对应按钮置灰并显示“暂未配置”。
+          地址可以是完整 URL，也可以是相对于本页面的路径（例如 <code>files/app.zip</code>）。</p>
+
+        <div class="callout warn" style="margin-bottom:0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-alert"/></svg>
+          <div>修改 <code>download.json</code> 后刷新页面即可生效。若浏览器缓存了旧文件，页面会自动附加时间参数重新请求。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;margin-top:0">
+      <span>© <span id="year">2026</span> WinIsoTool. 仅用于合法的系统部署与个性化配置。</span>
+      <span><a href="index.html" style="color:var(--muted)">首页</a> · <a href="examples.html" style="color:var(--muted)">示例库</a> · <a href="guide.html" style="color:var(--muted)">文档</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/download.js"></script>
+</body>
+</html>

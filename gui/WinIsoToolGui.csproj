@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>WinIsoToolGui</AssemblyName>
+    <RootNamespace>WinIsoTool.Gui</RootNamespace>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <!-- 复用控制台项目的核心逻辑（排除带 Main 的 Program.cs） -->
+  <ItemGroup>
+    <Compile Include="..\DualIso.cs" Link="Core\DualIso.cs" />
+    <Compile Include="..\IsoImage.cs" Link="Core\IsoImage.cs" />
+    <Compile Include="..\IsoInspector.cs" Link="Core\IsoInspector.cs" />
+    <Compile Include="..\IsoTools.cs" Link="Core\IsoTools.cs" />
+    <Compile Include="..\LinuxImage.cs" Link="Core\LinuxImage.cs" />
+    <Compile Include="..\UnattendBuilder.cs" Link="Core\UnattendBuilder.cs" />
+    <Compile Include="..\WimReader.cs" Link="Core\WimReader.cs" />
+    <Compile Include="..\WindowsBuild.cs" Link="Core\WindowsBuild.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DiscUtils.Core" Version="0.16.13" />
+    <PackageReference Include="DiscUtils.Iso9660" Version="0.16.13" />
+    <PackageReference Include="DiscUtils.Udf" Version="0.16.13" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>场景示例与命令生成器 — WinIsoTool</title>
+  <meta name="description" content="WinIsoTool 场景示例库：个人装机、企业批量部署、Linux 开发机、Kali 环境、两个 Windows 合并、Linux + Windows 双系统。附带可交互的命令生成器。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 24h28M18 40h28M24 18v28M40 18v28' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("winisotool-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 9v5M12 17h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.4l-1.8-4.9L5 9.7l5.2-1.8L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header" id="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16M8 4v16M16 4v16" />
+        </svg>
+      </span>
+      <span>WinIsoTool<small>ISO STUDIO</small></span>
+    </a>
+
+    <div class="nav-links" id="nav-links">
+      <a href="index.html#features">功能</a>
+      <a href="index.html#dual">双系统</a>
+      <a href="examples.html" class="active">示例库</a>
+      <a href="index.html#cli">命令行</a>
+      <a href="index.html#gui">图形界面</a>
+      <a href="guide.html">使用文档</a>
+    </div>
+
+    <div class="nav-actions">
+      <a class="icon-btn" href="download.html" aria-label="下载" title="下载">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-download"/></svg>
+      </a>
+      <button class="icon-btn" id="theme-toggle" aria-label="切换主题">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#i-sun"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-moon"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#i-menu"/></svg>
+      </button>
+      <a class="btn btn-ghost btn-sm" href="guide.html">
+        使用文档
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="docs-hero">
+    <div class="container">
+      <span class="eyebrow"><span class="dot"></span>Examples · 复制即可使用</span>
+      <h1>场景示例库</h1>
+      <p>从个人装机到企业批量部署，挑一个最接近的场景，改掉路径和账户就能直接运行。</p>
+    </div>
+  </section>
+
+  <!-- 场景卡片 -->
+  <section class="section" style="padding-top:48px">
+    <div class="container">
+      <div class="filter-bar" id="scenario-filter">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="windows">Windows</button>
+        <button class="filter-btn" data-filter="linux">Linux</button>
+        <button class="filter-btn" data-filter="dual">双系统</button>
+        <button class="filter-btn" data-filter="enterprise">企业 / 批量</button>
+      </div>
+
+      <div class="scenario-grid" id="scenario-grid">
+
+        <article class="scenario reveal" data-cat="windows">
+          <div class="scenario-top">
+            <span class="scenario-badge">WINDOWS</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-spark"/></svg>
+          </div>
+          <h3>个人装机：跳过 OOBE</h3>
+          <p>跳过联网与微软账户页面，安装完成后直接进入桌面，使用本地管理员账户登录。</p>
+          <div class="scenario-cmd"><button class="copy-mini" data-copy='WinIsoTool.exe D:\Win11.iso --unlockoobe --account Admin --password P@ssw0rd'>复制</button>WinIsoTool.exe D:\Win11.iso
+  --unlockoobe --account Admin
+  --password P@ssw0rd</div>
+        </article>
+
+        <article class="scenario reveal delay-1" data-cat="windows">
+          <div class="scenario-top">
+            <span class="scenario-badge">WINDOWS</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8"><use href="#i-check"/></svg>
+          </div>
+          <h3>双硬盘分区方案</h3>
+          <p>系统盘 150GB，其余空间作为数据盘；安装时自动完成 EFI、MSR 与 NTFS 分区。</p>
+          <div class="scenario-cmd"><button class="copy-mini" data-copy='WinIsoTool.exe D:\Win11.iso --disk "EFI:300,MSR:16,WIN:153600,DATA:rest" --unlockoobe'>复制</button>WinIsoTool.exe D:\Win11.iso
+  --disk "EFI:300,MSR:16,
+          WIN:153600,DATA:rest"
+  --unlockoobe</div>
+        </article>
+
+        <article class="scenario reveal delay-2" data-cat="windows">
+          <div class="scenario-top">
+            <span class="scenario-badge">WINDOWS</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8"><use href="#i-spark"/></svg>
+          </div>
+          <h3>品牌整机：定制关于页面</h3>
+          <p>修改 winver 名称，写入 OEM 制造商、型号与支持网址，适合工作室或整机出货。</p>
+          <div class="scenario-cmd"><button class="copy-mini" data-copy='WinIsoTool.exe D:\Win11.iso --productname "Windows 11 Pro" --manufacturer "MyPC" --model "X1" --support-url "https://example.com/support"'>复制</button>WinIsoTool.exe D:\Win11.iso
+  --productname "Windows 11 Pro"
+  --manufacturer "MyPC" --model "X1"
+  --support-url "https://example.com/support"</div>
+        </article>
+
+        <article class="scenario reveal" data-cat="linux">
+          <div class="scenario-top">
+            <span class="scenario-badge badge-linux">LINUX</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.8"><use href="#i-check"/></svg>
+          </div>
+          <h3>Ubuntu 开发机</h3>
+          <p>生成 autoinstall 配置，安装时自动分区、创建账户，并预装常用开发工具。</p>
+          <div class="scenario-cmd"><button class="copy-mini" data-copy='WinIsoTool.exe D:\ubuntu.iso --linux-packages "vim htop curl git build-essential" --linux-hostname devbox --linux-user dev --linux-password 123456'>复制</button>WinIsoTool.exe D:\ubuntu.iso
+  --linux-packages "vim htop curl git
+                   build-essential"
+  --linux-hostname devbox
+  --linux-user dev --linux-password 123456</div>
+        </article>
+
+        <article class="scenario reveal delay-1" data-cat="linux">
+          <div class="scenario-top">
+            <span class="scenario-badge badge-linux">LINUX</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.8"><use href="#i-spark"/></svg>
+          </div>
+          <h3>Kali 测试环境</h3>
+          <p>为 Kali / Debian 生成 preseed，自动安装桌面环境并预装测试工具。</p>
+          <div class="scenario-cmd"><button class="copy-mini" data-copy='WinIsoTool.exe D:\kali.iso --linux-packages "nmap wireshark metasploit-framework" --linux-hostname kali-lab --linux-user lab --linux-password lab2026'>复制</button>WinIsoTool.exe D:\kali.iso
+  --linux-packages "nmap wireshark
+                   metasploit-framework"
+  --linux-hostname kali-lab
+  --linux-user lab --linux-password lab2026</div>
+        </article>
+
+        <article class="scenario reveal delay-2" data-cat="dual">
+          <div class="scenario-top">
+            <span class="scenario-badge badge-dual">DUAL BOOT</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8"><use href="#i-check"/></svg>
+          </div>
+          <h3>两个 Windows 合并</h3>
+          <p>把 Win11 与 Win10 合并进同一个安装 ISO，安装时从映像列表选择系统。</p>
+          <div class="scenario-cmd"><button class="copy-mini" data-copy='WinIsoTool.exe D:\Win11.iso --second-iso D:\Win10.iso --merge --unlockoobe --disk "EFI:300,MSR:16,WIN:rest"'>复制</button>WinIsoTool.exe D:\Win11.iso
+  --second-iso D:\Win10.iso --merge
+  --unlockoobe
+  --disk "EFI:300,MSR:16,WIN:rest"</div>
+        </article>
+
+        <article class="scenario reveal" data-cat="dual">
+          <div class="scenario-top">
+            <span class="scenario-badge badge-dual">DUAL BOOT</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8"><use href="#i-spark"/></svg>
+          </div>
+          <h3>Linux + Windows 双系统</h3>
+          <p>默认先配置 Linux 再配置 Windows；也可以用 --windows-first 交换顺序。</p>
+          <div class="scenario-cmd"><button class="copy-mini" data-copy='WinIsoTool.exe D:\ubuntu.iso --second-iso D:\Win11.iso --linux-hostname pc --linux-user user --unlockoobe'>复制</button>WinIsoTool.exe D:\ubuntu.iso
+  --second-iso D:\Win11.iso
+  --linux-hostname pc --linux-user user
+  --unlockoobe
+<span class="cmd-comment"># 先 Windows：加 --windows-first</span></div>
+        </article>
+
+        <article class="scenario reveal delay-1" data-cat="enterprise">
+          <div class="scenario-top">
+            <span class="scenario-badge badge-enterprise">ENTERPRISE</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="1.8"><use href="#i-check"/></svg>
+          </div>
+          <h3>批量部署：首次登录初始化</h3>
+          <p>把自动配置程序打包进 ISO，首次登录自动运行，统一计算机名与本地账户。</p>
+          <div class="scenario-cmd"><button class="copy-mini" data-copy='WinIsoTool.exe D:\Win11.iso --exe D:\deploy\init.exe --computer-name PC-001 --account Admin --password P@ssw0rd --unlockoobe'>复制</button>WinIsoTool.exe D:\Win11.iso
+  --exe D:\deploy\init.exe
+  --computer-name PC-001 --account Admin
+  --password P@ssw0rd --unlockoobe</div>
+        </article>
+
+        <article class="scenario reveal delay-2" data-cat="enterprise">
+          <div class="scenario-top">
+            <span class="scenario-badge badge-enterprise">ENTERPRISE</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="1.8"><use href="#i-spark"/></svg>
+          </div>
+          <h3>关闭更新 + 企业 KMS</h3>
+          <p>禁用 Windows 自动更新，首次登录连接内部 KMS 服务器完成激活。</p>
+          <div class="scenario-cmd"><button class="copy-mini" data-copy='WinIsoTool.exe D:\Win11.iso --disableupdate --kms-server kms.example.com:1688 --productkey XXXXX-XXXXX-XXXXX-XXXXX-XXXXX'>复制</button>WinIsoTool.exe D:\Win11.iso
+  --disableupdate
+  --kms-server kms.example.com:1688
+  --productkey XXXXX-XXXXX-XXXXX-XXXXX-XXXXX</div>
+        </article>
+
+        <article class="scenario reveal" data-cat="windows">
+          <div class="scenario-top">
+            <span class="scenario-badge">UTILITY</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8"><use href="#i-check"/></svg>
+          </div>
+          <h3>只看信息 / 只解压</h3>
+          <p>不生成新 ISO，仅查看版本与映像列表，或把 ISO 内容解压到指定目录检查。</p>
+          <div class="scenario-cmd"><button class="copy-mini" data-copy='WinIsoTool.exe D:\Win11.iso --extract D:\Win11-files'>复制</button>WinIsoTool.exe D:\Win11.iso
+  --extract D:\Win11-files</div>
+        </article>
+
+        <article class="scenario reveal delay-1" data-cat="enterprise">
+          <div class="scenario-top">
+            <span class="scenario-badge badge-enterprise">UTILITY</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="1.8"><use href="#i-check"/></svg>
+          </div>
+          <h3>保留工作目录排查问题</h3>
+          <p>保留解压后的文件与生成的应答文件，方便检查内容或手动微调。</p>
+          <div class="scenario-cmd"><button class="copy-mini" data-copy='WinIsoTool.exe D:\Win11.iso --unlockoobe --keep-work --work D:\iso-work'>复制</button>WinIsoTool.exe D:\Win11.iso
+  --unlockoobe --keep-work
+  --work D:\iso-work</div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 命令生成器 -->
+  <section class="section" id="builder" style="padding-top:36px">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Command Builder</span>
+        <h2>交互式命令生成器</h2>
+        <p>选好选项，右侧实时生成完整命令。所有内容都在本地计算，不会上传任何数据。</p>
+      </div>
+
+      <div class="builder">
+        <form class="builder-form reveal" id="builder-form" autocomplete="off" onsubmit="return false">
+          <h3>配置选项</h3>
+          <p>填写后会立即更新右侧命令。</p>
+
+          <div class="field">
+            <label for="b-mode">镜像类型</label>
+            <select class="select" id="b-mode">
+              <option value="windows">Windows 定制</option>
+              <option value="linux">Linux 自动安装</option>
+              <option value="merge">两个 Windows 合并（双系统）</option>
+              <option value="mixed">Linux + Windows 双系统</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="b-iso">ISO 文件路径</label>
+            <input class="input" id="b-iso" type="text" value="D:\Win11.iso" spellcheck="false" />
+          </div>
+
+          <div class="field" id="b-second-wrap" hidden>
+            <label for="b-second">第二个 ISO 路径</label>
+            <input class="input" id="b-second" type="text" value="D:\Win10.iso" spellcheck="false" />
+          </div>
+
+          <div id="b-windows-group">
+            <div class="field-row">
+              <div class="field">
+                <label for="b-index">映像索引</label>
+                <input class="input" id="b-index" type="number" min="1" step="1" value="1" />
+              </div>
+              <div class="field">
+                <label for="b-computer">计算机名（可选）</label>
+                <input class="input" id="b-computer" type="text" placeholder="STUDIO-PC" spellcheck="false" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="b-account">本地账户</label>
+                <input class="input" id="b-account" type="text" value="User" spellcheck="false" />
+              </div>
+              <div class="field">
+                <label for="b-password">账户密码</label>
+                <input class="input" id="b-password" type="text" placeholder="可留空" spellcheck="false" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="b-disk">分区（可选，安装会清空磁盘）</label>
+              <input class="input" id="b-disk" type="text" placeholder="EFI:300,MSR:16,WIN:rest" spellcheck="false" />
+            </div>
+
+            <div class="field">
+              <label for="b-productname">显示名称（可选）</label>
+              <input class="input" id="b-productname" type="text" placeholder="Windows 11 Pro" spellcheck="false" />
+            </div>
+
+            <div class="check-grid">
+              <label class="check-row"><input type="checkbox" id="b-oobe" checked /> 解锁 OOBE</label>
+              <label class="check-row"><input type="checkbox" id="b-disableupdate" /> 禁用自动更新</label>
+              <label class="check-row"><input type="checkbox" id="b-keepwork" /> 保留工作目录</label>
+              <label class="check-row" id="b-wfirst-wrap" hidden><input type="checkbox" id="b-wfirst" /> 优先配置 Windows</label>
+            </div>
+          </div>
+
+          <div id="b-linux-group" hidden>
+            <div class="field-row">
+              <div class="field">
+                <label for="b-hostname">Linux 主机名</label>
+                <input class="input" id="b-hostname" type="text" value="devbox" spellcheck="false" />
+              </div>
+              <div class="field">
+                <label for="b-luser">Linux 用户名</label>
+                <input class="input" id="b-luser" type="text" value="dev" spellcheck="false" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="b-lpassword">Linux 密码</label>
+              <input class="input" id="b-lpassword" type="text" value="123456" spellcheck="false" />
+            </div>
+
+            <div class="field">
+              <label for="b-packages">预装软件包（空格分隔）</label>
+              <input class="input" id="b-packages" type="text" value="vim htop curl git" spellcheck="false" />
+            </div>
+          </div>
+
+          <div class="builder-actions">
+            <button class="btn btn-primary btn-sm" type="button" id="b-copy">
+              复制命令
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-copy"/></svg>
+            </button>
+            <button class="btn btn-ghost btn-sm" type="button" id="b-reset">恢复默认</button>
+            <a class="btn btn-ghost btn-sm" href="guide.html#cli-options">参数说明</a>
+          </div>
+        </form>
+
+        <div class="builder-preview reveal delay-1">
+          <div class="preview-head">
+            <div class="dot-row"><i></i><i></i><i></i></div>
+            <span>生成的命令</span>
+          </div>
+          <div class="preview-cmd" id="b-preview"></div>
+          <div class="builder-hint" id="b-hint">选择选项后，这里会显示对应的处理流程。</div>
+        </div>
+      </div>
+
+      <div class="callout warn reveal" style="margin-top:24px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-alert"/></svg>
+        <div>生成器只负责拼接参数，不会执行命令。合并两个 Windows 时需要管理员权限，且两个镜像都必须是 install.wim。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 能力矩阵 -->
+  <section class="section" id="matrix" style="padding-top:20px">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Matrix</span>
+        <h2>能力矩阵</h2>
+        <p>控制台与图形界面能力一致，选择顺手的入口即可。</p>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>能力</th>
+              <th>控制台</th>
+              <th>图形界面</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>OOBE 解锁 / 本地账户</td><td>✓</td><td>✓</td><td>跳过联网、微软账户与部分隐私页面</td></tr>
+            <tr><td>自定义分区</td><td>✓</td><td>✓</td><td>EFI / MSR / WIN / DATA，支持 rest</td></tr>
+            <tr><td>映像索引选择</td><td>✓</td><td>✓</td><td>读取 install.wim / install.esd</td></tr>
+            <tr><td>首次登录运行程序</td><td>✓</td><td>✓</td><td>exe / bat 打包进 ISO</td></tr>
+            <tr><td>品牌与 OEM 信息</td><td>✓</td><td>✓</td><td>winver 名称、制造商、型号、支持网址</td></tr>
+            <tr><td>更新 / 激活配置</td><td>✓</td><td>✓</td><td>禁用更新、产品密钥、KMS</td></tr>
+            <tr><td>Linux 自动安装</td><td>✓</td><td>✓</td><td>Ubuntu autoinstall、Kali / Debian preseed</td></tr>
+            <tr><td>两个 Windows 合并</td><td>✓</td><td>✓</td><td>DISM 追加映像，需要一个 install.wim 目标</td></tr>
+            <tr><td>Linux + Windows 双系统</td><td>✓</td><td>✓</td><td>按指定顺序分别配置，输出各自结果</td></tr>
+            <tr><td>只读取 / 解压</td><td>✓</td><td>✓</td><td>不生成新 ISO，仅查看或导出内容</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="matrix-note">提示：合并模式下的映像索引按“先第一个 ISO、后第二个 ISO”的顺序排列。图形界面会自动使用 -merged.iso / -windows.iso 作为输出名。</p>
+    </div>
+  </section>
+
+  <div class="container reveal">
+    <div class="cta-band">
+      <h2>没找到合适的例子？</h2>
+      <p>完整参数表、分区语法和双系统合并细节都在使用文档中，也可以直接在图形界面里组合选项。</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-primary" href="guide.html">
+          查看使用文档
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="index.html#gui">了解图形界面</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;margin-top:0">
+      <span>© <span id="year">2026</span> WinIsoTool. 仅用于合法的系统部署与个性化配置。</span>
+      <span><a href="index.html" style="color:var(--muted)">首页</a> · <a href="examples.html" style="color:var(--muted)">示例库</a> · <a href="guide.html" style="color:var(--muted)">文档</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/builder.js"></script>
+</body>
+</html>

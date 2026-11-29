@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>WinIsoTool</AssemblyName>
+    <RootNamespace>WinIsoTool</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DiscUtils.Core" Version="0.16.13" />
+    <PackageReference Include="DiscUtils.Iso9660" Version="0.16.13" />
+    <PackageReference Include="DiscUtils.Udf" Version="0.16.13" />
+  </ItemGroup>
+
+  <!-- gui 是独立的 WPF 项目，排除在控制台项目之外 -->
+  <ItemGroup>
+    <Compile Remove="gui\**" />
+    <EmbeddedResource Remove="gui\**" />
+    <None Remove="gui\**" />
+    <Page Remove="gui\**" />
+  </ItemGroup>
+
+</Project>

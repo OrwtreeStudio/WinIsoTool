@@ -1,0 +1,235 @@
+<Window x:Class="WinIsoTool.Gui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WinIsoTool — Windows ISO 定制工具"
+        Height="880" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        FontSize="13">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="150"/>
+        </Grid.RowDefinitions>
+
+        <!-- ISO 选择 -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="ISO 文件" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBox x:Name="IsoPathBox" Grid.Column="1" Height="28" VerticalContentAlignment="Center"/>
+            <Button x:Name="BtnBrowseIso" Content="浏览…" Grid.Column="2" Margin="8,0,0,0" Padding="14,3" Click="OnBrowseIso"/>
+            <Button x:Name="BtnInspect" Content="读取信息" Grid.Column="3" Margin="8,0,0,0" Padding="14,3" Click="OnInspect"/>
+        </Grid>
+
+        <!-- ISO 信息 -->
+        <TextBox x:Name="InfoBox" Grid.Row="1" Height="150" Margin="0,0,0,10"
+                 IsReadOnly="True" FontFamily="Consolas" FontSize="12"
+                 TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/>
+
+        <!-- 选项 -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="0,0,4,0">
+            <StackPanel>
+                <GroupBox x:Name="BasicGroup" Header="基本信息" Padding="8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="映像索引" VerticalAlignment="Center" Margin="0,4"/>
+                        <TextBox x:Name="IndexBox" Grid.Column="1" Text="1" Margin="0,4"/>
+                        <TextBlock Text="系统语言" Grid.Column="2" VerticalAlignment="Center" Margin="12,4,0,4"/>
+                        <TextBox x:Name="LangBox" Grid.Column="3" Margin="0,4" ToolTip="留空则自动读取，如 zh-CN"/>
+
+                        <TextBlock Text="账户名" Grid.Row="1" VerticalAlignment="Center" Margin="0,4"/>
+                        <TextBox x:Name="AccountBox" Grid.Row="1" Grid.Column="1" Text="User" Margin="0,4"/>
+                        <TextBlock Text="账户密码" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" Margin="12,4,0,4"/>
+                        <PasswordBox x:Name="PwdBox" Grid.Row="1" Grid.Column="3" Margin="0,4"/>
+
+                        <TextBlock Text="计算机名" Grid.Row="2" VerticalAlignment="Center" Margin="0,4"/>
+                        <TextBox x:Name="ComputerBox" Grid.Row="2" Grid.Column="1" Margin="0,4" ToolTip="留空为随机"/>
+                        <CheckBox x:Name="ChkUnlockOobe" Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2"
+                                  Content="解锁 OOBE（跳过联网/微软账户，自动建本地管理员）"
+                                  VerticalAlignment="Center" Margin="12,4,0,4"/>
+
+                        <TextBlock Text="输出 ISO" Grid.Row="3" VerticalAlignment="Center" Margin="0,4"/>
+                        <TextBox x:Name="OutputBox" Grid.Row="3" Grid.Column="1" Margin="0,4"/>
+                        <Button x:Name="BtnOutput" Grid.Row="3" Grid.Column="2" Content="另存为…" Margin="12,4,0,4" Padding="10,2" Click="OnBrowseOutput"/>
+                        <CheckBox x:Name="ChkKeepWork" Grid.Row="3" Grid.Column="3" Content="保留临时工作目录" VerticalAlignment="Center" Margin="0,4"/>
+                    </Grid>
+                </GroupBox>
+
+                <GroupBox x:Name="DiskGroup" Header="分区（可选，安装时会清空整块磁盘）" Padding="8" Margin="0,8,0,0">
+                    <TextBox x:Name="DiskBox" Height="26" VerticalContentAlignment="Center"
+                             ToolTip="例如 EFI:300,MSR:16,WIN:rest"/>
+                </GroupBox>
+
+                <GroupBox x:Name="StartRunGroup" Header="首次登录运行程序" Padding="8" Margin="0,8,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="运行类型" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="StartRunCombo" Grid.Column="1" Margin="0,0,8,0" SelectedIndex="0">
+                            <ComboBoxItem Content="不运行"/>
+                            <ComboBoxItem Content="exe 程序"/>
+                            <ComboBoxItem Content="bat 脚本"/>
+                        </ComboBox>
+                        <TextBox x:Name="StartRunPathBox" Grid.Column="2" Height="26" VerticalContentAlignment="Center"/>
+                        <Button x:Name="BtnBrowseStartRun" Grid.Column="3" Content="浏览…" Margin="8,0,0,0" Padding="14,2" Click="OnBrowseStartRun"/>
+                    </Grid>
+                </GroupBox>
+
+                <GroupBox x:Name="BrandGroup" Header="品牌信息（可选）" Padding="8" Margin="0,8,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="winver 名称" VerticalAlignment="Center" Margin="0,4"/>
+                        <TextBox x:Name="ProductNameBox" Grid.Column="1" Margin="0,4" ToolTip="例如 Windows 11 Pro"/>
+                        <TextBlock Text="制造商" Grid.Column="2" VerticalAlignment="Center" Margin="12,4,0,4"/>
+                        <TextBox x:Name="ManufacturerBox" Grid.Column="3" Margin="0,4"/>
+
+                        <TextBlock Text="型号" Grid.Row="1" VerticalAlignment="Center" Margin="0,4"/>
+                        <TextBox x:Name="ModelBox" Grid.Row="1" Grid.Column="1" Margin="0,4"/>
+                        <TextBlock Text="支持网址" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" Margin="12,4,0,4"/>
+                        <TextBox x:Name="SupportUrlBox" Grid.Row="1" Grid.Column="3" Margin="0,4"/>
+                    </Grid>
+                </GroupBox>
+
+                <GroupBox x:Name="UpdateGroup" Header="更新与激活（可选）" Padding="8" Margin="0,8,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Windows 更新" VerticalAlignment="Center" Margin="0,4"/>
+                        <ComboBox x:Name="UpdateCombo" Grid.Column="1" Margin="0,4" SelectedIndex="0">
+                            <ComboBoxItem Content="不修改"/>
+                            <ComboBoxItem Content="禁用自动更新"/>
+                            <ComboBoxItem Content="恢复自动更新"/>
+                        </ComboBox>
+                        <TextBlock Text="产品密钥" Grid.Column="2" VerticalAlignment="Center" Margin="12,4,0,4"/>
+                        <TextBox x:Name="ProductKeyBox" Grid.Column="3" Margin="0,4" ToolTip="正版密钥，25 位"/>
+
+                        <TextBlock Text="KMS 服务器" Grid.Row="1" VerticalAlignment="Center" Margin="0,4"/>
+                        <TextBox x:Name="KmsServerBox" Grid.Row="1" Grid.Column="1" Margin="0,4" ToolTip="host:port，例如 kms.contoso.com:1688"/>
+                    </Grid>
+                </GroupBox>
+                <GroupBox x:Name="LinuxGroup" Header="Linux 全自动安装配置" Padding="8" Margin="0,8,0,0" Visibility="Collapsed">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="预装软件包" VerticalAlignment="Center" Margin="0,4"/>
+                        <TextBox x:Name="LinuxPackagesBox" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,4" Height="26"
+                                 VerticalContentAlignment="Center" ToolTip="空格或逗号分隔，例如 vim htop curl"/>
+                        <Button x:Name="BtnLinuxGenerate" Grid.Column="3" Content="生成自动安装配置" Margin="8,4,0,4" Padding="14,2" Click="OnGenerateLinux"/>
+
+                        <TextBlock Text="主机名" Grid.Row="1" VerticalAlignment="Center" Margin="0,4"/>
+                        <TextBox x:Name="LinuxHostBox" Grid.Row="1" Grid.Column="1" Margin="0,4" ToolTip="留空则按发行版取默认名"/>
+                        <TextBlock Text="用户名" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" Margin="8,4,0,4"/>
+                        <TextBox x:Name="LinuxUserBox" Grid.Row="1" Grid.Column="3" Margin="0,4" ToolTip="留空则与主机名一致"/>
+
+                        <TextBlock Text="密码" Grid.Row="2" VerticalAlignment="Center" Margin="0,4"/>
+                        <PasswordBox x:Name="LinuxPasswordBox" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,4"
+                                     ToolTip="留空则默认与用户名相同；Kali/Debian 下 root 与普通用户使用同一密码"/>
+                    </Grid>
+                </GroupBox>
+
+                <GroupBox x:Name="DualGroup" Header="双系统（可选）" Padding="8" Margin="0,8,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="第二 ISO" VerticalAlignment="Center" Margin="0,4"/>
+                        <TextBox x:Name="SecondIsoBox" Grid.Column="1" Grid.ColumnSpan="2" Height="26"
+                                 VerticalContentAlignment="Center" Margin="0,4" TextChanged="OnSecondIsoChanged"/>
+                        <Button x:Name="BtnBrowseSecondIso" Grid.Column="3" Content="浏览…"
+                                Margin="8,4,0,4" Padding="14,2" Click="OnBrowseSecondIso"/>
+
+                        <TextBlock Text="处理方式" Grid.Row="1" VerticalAlignment="Center" Margin="0,4"/>
+                        <ComboBox x:Name="DualModeCombo" Grid.Row="1" Grid.Column="1" Margin="0,4" SelectedIndex="0">
+                            <ComboBoxItem Content="分别配置（输出两个）"/>
+                            <ComboBoxItem Content="合并为一个安装 ISO（两个 Windows）"/>
+                        </ComboBox>
+                        <TextBlock Text="配置顺序" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" Margin="8,4,0,4"/>
+                        <ComboBox x:Name="DualOrderCombo" Grid.Row="1" Grid.Column="3" Margin="0,4" SelectedIndex="0">
+                            <ComboBoxItem Content="Linux 优先"/>
+                            <ComboBoxItem Content="Windows 优先"/>
+                        </ComboBox>
+
+                        <TextBlock Grid.Row="2" Grid.ColumnSpan="4" Margin="0,4,0,0"
+                                   TextWrapping="Wrap" Foreground="Gray"
+                                   Text="两个 Windows 可合并为一个安装 ISO；Linux + Windows 会分别配置（Linux 输出自动安装配置文件）。启动时按 F12 打开主板 UEFI 启动菜单选择系统。"/>
+                    </Grid>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- 操作 -->
+        <Grid Grid.Row="3" Margin="0,10,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="BtnStart" Content="开始生成" Padding="24,6" FontWeight="Bold" Click="OnStart"/>
+            <ProgressBar x:Name="Progress" Grid.Column="1" Height="18" Margin="12,0,0,0" VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- 日志 -->
+        <TextBox x:Name="LogBox" Grid.Row="4" IsReadOnly="True" FontFamily="Consolas" FontSize="12"
+                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+    </Grid>
+</Window>
