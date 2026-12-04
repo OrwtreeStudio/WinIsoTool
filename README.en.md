@@ -247,4 +247,3 @@ Next to the source ISO by default: `-custom.iso` for a single image, `-windows.i
 - Use this tool only for lawful system deployment and personalization, and comply with Microsoft and Linux distribution licenses.
 - Only use product keys and enterprise KMS servers you are legally entitled to.
 - Windows is a trademark of Microsoft Corporation.
-- This repository does not currently include an open-source license.
