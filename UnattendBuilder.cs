@@ -51,6 +51,10 @@ public sealed class UnattendOptions
     public string? KmsHost { get; set; }
     public int KmsPort { get; set; } = 1688;
 
+    // 目标系统内部版本号（7601=Win7 SP1，9200=Win8，9600=Win8.1，10240+=Win10/11）
+    // 用于按版本裁剪 OOBE 设置，避免 Win7/8 遇到不认识的无应答文件元素
+    public int? BuildNumber { get; set; }
+
     public bool HasBranding =>
         !string.IsNullOrWhiteSpace(ProductName) ||
         !string.IsNullOrWhiteSpace(Manufacturer) ||
@@ -73,7 +77,6 @@ public static class UnattendBuilder
         root.Add(BuildWindowsPePass(options));
 
         if (options.UnlockOobe || options.HasBranding || options.DisableWindowsUpdate != null
-            || !string.IsNullOrWhiteSpace(options.ProductKey)
             || !string.IsNullOrWhiteSpace(options.KmsHost))
             root.Add(BuildSpecializePass(options));
 
@@ -105,10 +108,21 @@ public static class UnattendBuilder
             setup.Add(BuildImageInstall(partitions, options.ImageIndex));
         }
 
-        setup.Add(E("UserData",
+        var userData = E("UserData",
             E("AcceptEula", "true"),
             E("FullName", options.AccountName),
-            E("Organization", "WinIsoTool")));
+            E("Organization", "WinIsoTool"));
+
+        // 产品密钥放在 windowsPE 的 Setup 中，Win7 到 Win11 都支持；
+        // 若密钥与映像版本不匹配，安装界面会提示重新输入
+        if (!string.IsNullOrWhiteSpace(options.ProductKey))
+        {
+            userData.Add(E("ProductKey",
+                E("Key", options.ProductKey),
+                E("WillShowUI", "OnError")));
+        }
+
+        setup.Add(userData);
 
         settings.Add(setup);
         return settings;
@@ -167,10 +181,6 @@ public static class UnattendBuilder
         var shell = Component("Microsoft-Windows-Shell-Setup", options.Architecture,
             E("ComputerName", string.IsNullOrWhiteSpace(options.ComputerName) ? "*" : options.ComputerName));
 
-        // 自动输入正版密钥：安装时由 Setup 写入并触发激活
-        if (!string.IsNullOrWhiteSpace(options.ProductKey))
-            shell.Add(E("ProductKey", E("Key", options.ProductKey)));
-
         settings.Add(shell);
         return settings;
     }
@@ -203,13 +213,22 @@ public static class UnattendBuilder
 
         if (options.UnlockOobe)
         {
-            shell.Add(E("OOBE",
+            var oobe = E("OOBE",
                 E("HideEULAPage", "true"),
-                E("HideOEMRegistrationScreen", "true"),
-                E("HideOnlineAccountScreens", "true"),
-                E("HideWirelessSetupInOOBE", "true"),
+                E("HideOEMRegistrationScreen", "true"));
+
+            // Win7 不支持这两个元素；Win8.1 起才支持隐藏微软账户页面
+            int? build = options.BuildNumber;
+            if (build is null || build >= 9600)
+                oobe.Add(E("HideOnlineAccountScreens", "true"));
+            if (build is null || build >= 9200)
+                oobe.Add(E("HideWirelessSetupInOOBE", "true"));
+
+            oobe.Add(
                 E("NetworkLocation", "Work"),
-                E("ProtectYourPC", "3")));
+                E("ProtectYourPC", "3"));
+
+            shell.Add(oobe);
 
             var account = new XElement(Ns + "LocalAccount",
                 new XAttribute(Wcm + "action", "add"),

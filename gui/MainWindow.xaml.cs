@@ -19,6 +19,31 @@ public partial class MainWindow : Window
         Log("WinIsoTool GUI 已就绪。选择 ISO 后点“读取信息”，再设置选项并生成。");
     }
 
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+        TryEnableDarkTitleBar();
+    }
+
+    // 让系统标题栏跟随深色主题；旧版 Windows 不支持时保持默认
+    private void TryEnableDarkTitleBar()
+    {
+        try
+        {
+            var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+            int enabled = 1;
+            if (DwmSetWindowAttribute(handle, 20, ref enabled, sizeof(int)) != 0)
+                DwmSetWindowAttribute(handle, 19, ref enabled, sizeof(int));
+        }
+        catch
+        {
+            // 忽略：不影响界面功能
+        }
+    }
+
+    [System.Runtime.InteropServices.DllImport("dwmapi.dll")]
+    private static extern int DwmSetWindowAttribute(IntPtr handle, int attribute, ref int value, int size);
+
     private void Log(string message)
     {
         LogBox.AppendText(message + Environment.NewLine);
@@ -341,9 +366,12 @@ public partial class MainWindow : Window
             foreach (var file in custom.Files)
                 Log("  " + file);
 
-            string extra = result.Linux.Family == LinuxFamily.Ubuntu
-                ? ""
-                : "\n\n注意：preseed 采用整盘自动分区，安装会清空目标磁盘。";
+            string extra = result.Linux.Family switch
+            {
+                LinuxFamily.Ubuntu => "",
+                LinuxFamily.RedHat => "\n\n注意：Kickstart 使用 autopart 整盘自动分区，安装会清空目标磁盘。",
+                _ => "\n\n注意：preseed 采用整盘自动分区，安装会清空目标磁盘。"
+            };
             MessageBox.Show(this,
                 $"已生成自动安装配置：\n{fileList}\n\n主机名：{custom.Hostname}\n用户名：{custom.Username}\n密码：{passwordText}\n\n使用方法：\n{LinuxAutoInstall.Instruction(result.Linux)}{extra}",
                 "完成", MessageBoxButton.OK, MessageBoxImage.Information);

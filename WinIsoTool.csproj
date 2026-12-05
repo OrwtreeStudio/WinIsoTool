@@ -9,6 +9,7 @@
     <AssemblyName>WinIsoTool</AssemblyName>
     <RootNamespace>WinIsoTool</RootNamespace>
     <InvariantGlobalization>true</InvariantGlobalization>
+    <ApplicationIcon>assets\winisotool.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>

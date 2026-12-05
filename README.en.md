@@ -6,10 +6,16 @@ A customization tool for Windows and Linux installation images, available as bot
 
 It writes a standard `autounattend.xml`, generates unattended Linux installation configs, and uses DISM / oscdimg to turn an original ISO into a ready-to-deploy custom image.
 
-- Supports Windows 10 / 11 (`install.wim` and `install.esd`)
-- Generates unattended install configs for Ubuntu, Kali, Debian, and more
+- Supports Windows 7 / 8 / 8.1 / 10 / 11 installation images (Windows 7 / 8 use `install.wim`; newer versions also support `install.esd`)
+- Generates unattended install configs for Ubuntu, Kali / Debian, CentOS / RHEL / Rocky / AlmaLinux / Fedora, and more
 - Merges two Windows images into one installer ISO, or configures Linux + Windows dual boot separately
 - Runs entirely offline
+
+**Version compatibility**
+
+- Windows 7 / 8 / 8.1: `install.wim` only; the answer file trims OOBE settings to what each version supports
+- Older images that contain only BIOS boot files (`boot\etfsboot.com`) produce a BIOS-bootable ISO; UEFI boot requires `efi\microsoft\boot\efisys.bin` in the source ISO
+- Windows 7 has no Microsoft account OOBE screens, so `--unlockoobe` applies only the supported skips
 
 ## Features
 
@@ -21,7 +27,7 @@ It writes a standard `autounattend.xml`, generates unattended Linux installation
 | First-logon program | Bundles an exe / bat into the ISO, copies it to `C:\WinIsoTool`, runs it at first logon |
 | Branding | Customizes the winver name, OEM manufacturer, model, and support URL |
 | Updates & activation | Disables / restores Windows Update, enters a product key, configures an enterprise KMS server |
-| Linux unattended install | Generates Ubuntu `autoinstall` or Kali / Debian `preseed`, with extra packages |
+| Linux unattended install | Generates Ubuntu `autoinstall`, CentOS / RHEL Kickstart, or Kali / Debian `preseed`, with extra packages |
 | Dual boot | Merges two Windows images into one ISO, or configures Linux + Windows in a chosen order |
 
 ## Requirements
@@ -163,13 +169,16 @@ WinIsoTool.exe D:\Win11.iso --second-iso D:\Win10.iso --merge --unlockoobe
 | Distribution | Output | Location | Boot parameter |
 | --- | --- | --- | --- |
 | Ubuntu | `autoinstall/user-data`, `meta-data` | ISO root `autoinstall/` | `autoinstall ds=nocloud;s=/cdrom/autoinstall/` |
+| CentOS / RHEL / Rocky / AlmaLinux / Fedora | `ks.cfg` | ISO root | `inst.ks=cdrom:/ks.cfg inst.noninteractive` |
 | Kali / Debian | `preseed.cfg` | ISO root | `auto=true priority=critical preseed/file=/cdrom/preseed.cfg` |
+
+CentOS / RHEL family detection reads the distribution name, version, and architecture from `.discinfo` and `.treeinfo`.
 
 ```powershell
 WinIsoTool.exe D:\ubuntu.iso --linux-packages "vim htop curl git" --linux-hostname devbox --linux-user dev --linux-password 123456
 ```
 
-preseed uses automatic whole-disk partitioning, which erases the target disk.
+Kickstart and preseed both use automatic whole-disk partitioning, which erases the target disk.
 
 ## Build & Publish
 

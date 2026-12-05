@@ -70,7 +70,11 @@ public static class IsoInspector
         Console.WriteLine($" ISO 文件  : {info.Path}");
         Console.WriteLine($" 文件大小  : {FormatSize(info.Size)}");
         Console.WriteLine($" 产品版本  : {info.MarketingName}");
-        Console.WriteLine($" 内部版本  : {info.Build.Display}" +
+
+        string buildText = info.Build.Build is null && info.PrimaryBuild is int primaryBuild
+            ? primaryBuild.ToString()
+            : info.Build.Display;
+        Console.WriteLine($" 内部版本  : {buildText}" +
                           (string.IsNullOrWhiteSpace(info.Build.Raw) ? "" : $"  ({info.Build.Raw})"));
         Console.WriteLine($" 系统架构  : {info.Architecture}");
         Console.WriteLine($" 默认语言  : {info.Language ?? "未知"}");

@@ -9,7 +9,13 @@
     <AssemblyName>WinIsoToolGui</AssemblyName>
     <RootNamespace>WinIsoTool.Gui</RootNamespace>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>..\assets\winisotool.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <!-- 窗口标题栏与任务栏图标 -->
+  <ItemGroup>
+    <Resource Include="..\assets\winisotool.ico" Link="assets\winisotool.ico" />
+  </ItemGroup>
 
   <!-- 复用控制台项目的核心逻辑（排除带 Main 的 Program.cs） -->
   <ItemGroup>

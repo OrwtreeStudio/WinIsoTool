@@ -6,10 +6,16 @@ Windows / Linux 安装镜像定制工具，提供**控制台**与 **WPF 图形�
 
 通过写入标准的 `autounattend.xml`、生成 Linux 自动安装配置，以及调用 DISM / oscdimg，把原始 ISO 变成可直接部署的定制镜像。
 
-- 支持 Windows 10 / 11（`install.wim` 与 `install.esd`）
-- 支持 Ubuntu、Kali、Debian 等 Linux 镜像的自动安装配置
+- 支持 Windows 7 / 8 / 8.1 / 10 / 11 安装镜像（Win7 / 8 使用 `install.wim`，较新版本也支持 `install.esd`）
+- 支持 Ubuntu、Kali / Debian、CentOS / RHEL / Rocky / AlmaLinux / Fedora 等 Linux 镜像的自动安装配置
 - 支持两个 Windows 合并为一个安装 ISO，或 Linux + Windows 双系统分别配置
 - 全部在本地运行，不需要联网
+
+**版本兼容性**
+
+- Windows 7 / 8 / 8.1：仅支持 `install.wim`，应答文件会按系统版本裁剪 OOBE 设置
+- 只有 BIOS 引导文件（`boot\etfsboot.com`）的旧镜像会生成 BIOS 启动 ISO；需要 UEFI 启动时，源 ISO 必须包含 `efi\microsoft\boot\efisys.bin`
+- Windows 7 本身没有微软账户 OOBE 页面，`--unlockoobe` 只会应用适用于它的跳过项
 
 ## 功能
 
@@ -21,7 +27,7 @@ Windows / Linux 安装镜像定制工具，提供**控制台**与 **WPF 图形�
 | 首次登录运行 | 把 exe / bat 打包进 ISO，复制到 `C:\WinIsoTool`，首次登录自动执行 |
 | 品牌信息 | 修改 winver 显示名称、OEM 制造商、型号与支持网址 |
 | 更新与激活 | 禁用 / 恢复 Windows Update，自动输入产品密钥，连接企业 KMS |
-| Linux 自动安装 | 生成 Ubuntu `autoinstall` 或 Kali / Debian `preseed`，预装指定软件包 |
+| Linux 自动安装 | 生成 Ubuntu `autoinstall`、CentOS / RHEL 系 `Kickstart` 或 Kali / Debian `preseed`，预装指定软件包 |
 | 双系统 | 两个 Windows 合并为单 ISO；Linux + Windows 按指定顺序分别配置 |
 
 ## 环境要求
@@ -165,13 +171,16 @@ WinIsoTool.exe D:\Win11.iso --second-iso D:\Win10.iso --merge --unlockoobe
 | 发行版 | 输出 | 放置位置 | 启动参数 |
 | --- | --- | --- | --- |
 | Ubuntu | `autoinstall/user-data`、`meta-data` | ISO 根目录 `autoinstall/` | `autoinstall ds=nocloud;s=/cdrom/autoinstall/` |
+| CentOS / RHEL / Rocky / AlmaLinux / Fedora | `ks.cfg` | ISO 根目录 | `inst.ks=cdrom:/ks.cfg inst.noninteractive` |
 | Kali / Debian | `preseed.cfg` | ISO 根目录 | `auto=true priority=critical preseed/file=/cdrom/preseed.cfg` |
+
+CentOS / RHEL 系通过 `.discinfo`、`.treeinfo` 读取发行版名称、版本和架构。
 
 ```powershell
 WinIsoTool.exe D:\ubuntu.iso --linux-packages "vim htop curl git" --linux-hostname devbox --linux-user dev --linux-password 123456
 ```
 
-preseed 使用整盘自动分区，安装会清空目标磁盘。
+Kickstart 与 preseed 都使用整盘自动分区，安装会清空目标磁盘。
 
 ## 构建与发布
 

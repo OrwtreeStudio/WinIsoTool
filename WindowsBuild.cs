@@ -23,12 +23,20 @@ public static class WindowsBuild
                 >= 19041 => "Windows Server (2004 及以上)",
                 17763 => "Windows Server 2019",
                 14393 => "Windows Server 2016",
+                9600 => "Windows Server 2012 R2",
+                9200 => "Windows Server 2012",
+                7601 => "Windows Server 2008 R2 (SP1)",
+                7600 => "Windows Server 2008 R2",
                 _ => $"Windows Server (Build {b})"
             };
         }
 
         return b switch
         {
+            7600 => "Windows 7 (RTM)",
+            7601 => "Windows 7 (SP1)",
+            9200 => "Windows 8",
+            9600 => "Windows 8.1",
             10240 => "Windows 10 (1507)",
             10586 => "Windows 10 (1511)",
             14393 => "Windows 10 (1607)",

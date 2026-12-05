@@ -169,7 +169,9 @@ public static class Program
             Console.WriteLine("  " + file);
         Console.WriteLine();
         Console.WriteLine("使用方法：" + LinuxAutoInstall.Instruction(linux));
-        if (linux.Family != LinuxFamily.Ubuntu)
+        if (linux.Family == LinuxFamily.RedHat)
+            Console.WriteLine("注意：Kickstart 使用 autopart 整盘自动分区，安装会清空目标磁盘。");
+        else if (linux.Family != LinuxFamily.Ubuntu)
             Console.WriteLine("注意：preseed 采用整盘自动分区，安装会清空目标磁盘。");
     }
 
@@ -335,7 +337,8 @@ public static class Program
                 DisableWindowsUpdate = options.DisableWindowsUpdate,
                 ProductKey = options.ProductKey,
                 KmsHost = options.KmsHost,
-                KmsPort = options.KmsPort
+                KmsPort = options.KmsPort,
+                BuildNumber = info.PrimaryBuild
             });
 
             var utf8Bom = new UTF8Encoding(encoderShouldEmitUTF8Identifier: true);
@@ -419,6 +422,7 @@ public static class Program
     private static void PrintUsage()
     {
         Console.WriteLine("WinIsoTool - Windows ISO 处理工具");
+        Console.WriteLine("支持 Windows 7 / 8 / 8.1 / 10 / 11 安装镜像（Win7 / 8 需 install.wim）。");
         Console.WriteLine();
         Console.WriteLine("用法:");
         Console.WriteLine("  WinIsoTool.exe <ISO 文件> [选项]");

@@ -91,16 +91,30 @@ public static class IsoTools
         string biosBoot = Path.Combine(sourceDir, "boot", "etfsboot.com");
         string efiBoot = Path.Combine(sourceDir, "efi", "microsoft", "boot", "efisys.bin");
 
+        bool hasBiosBoot = File.Exists(biosBoot);
+        bool hasEfiBoot = File.Exists(efiBoot);
+
+        if (!hasBiosBoot && !hasEfiBoot)
+            throw new InvalidOperationException(
+                "未找到引导文件（boot\\etfsboot.com 或 efi\\microsoft\\boot\\efisys.bin），" +
+                "无法生成可引导 ISO。请确认源文件是完整的 Windows 安装 ISO。");
+
         var args = new List<string> { "-m", "-o", "-u2", "-udfver102" };
 
-        if (File.Exists(biosBoot) && File.Exists(efiBoot))
+        if (hasBiosBoot && hasEfiBoot)
         {
+            // 同时支持 BIOS / UEFI 启动（Win8 及以后常见）
             args.Add($"-bootdata:2#p0,e,b{Quote(biosBoot)}#pEF,e,b{Quote(efiBoot)}");
+        }
+        else if (hasBiosBoot)
+        {
+            // 仅有 BIOS 引导文件（Win7 及部分旧镜像）
+            args.Add("-b" + Quote(biosBoot));
         }
         else
         {
-            Console.WriteLine("警告: 未找到引导文件（boot\\etfsboot.com / efi\\microsoft\\boot\\efisys.bin），");
-            Console.WriteLine("      生成的 ISO 可能无法引导。");
+            // 仅有 UEFI 引导文件
+            args.Add($"-bootdata:1#pEF,e,b{Quote(efiBoot)}");
         }
 
         args.Add(Quote(sourceDir));
