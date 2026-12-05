@@ -258,4 +258,3 @@ python -m http.server 8080
 - 本工具仅用于合法的系统部署与个性化配置，请遵守 Microsoft 及对应 Linux 发行版的许可协议。
 - 请只使用你合法持有的产品密钥与企业 KMS 服务器。
 - Windows 是 Microsoft Corporation 的商标。
-- 本仓库暂未附带开源许可证。
